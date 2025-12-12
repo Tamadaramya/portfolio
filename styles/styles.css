@@ -1,0 +1,544 @@
+/* =============================
+   GLOBAL STYLES
+============================= */
+section {
+  padding-top: 100px;
+  padding-bottom: 120px;
+}
+
+
+/* Make project card relative so hover works properly */
+/* UNIQUE PROJECT CARD STYLING */
+/* PROJECT CARD CONTAINER */
+.projBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  padding-bottom: 10px;
+  transition: 0.3s ease;
+}
+
+/* IMAGE */
+.projImage {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: 0.4s ease;
+}
+
+/* BLUR + DARKEN IMAGE ON HOVER */
+.projBox:hover .projImage {
+  filter: blur(4px) brightness(0.4);
+  transform: scale(1.05);
+}
+
+/* DARK OVERLAY ON HOVER */
+.projBox:hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 260px;
+  background: rgba(0,0,0,0.55);
+  z-index: 15;
+  transition: 0.3s ease;
+}
+
+/* GITHUB ICON (separate, not blurred) */
+.projGithub {
+  position: absolute;
+  top: 130px; /* middle of the image height */
+  left: 50%;
+  transform: translateX(-50%) scale(0.7);
+  font-size: 4rem;
+  color: white;
+  opacity: 0;
+  transition: 0.35s ease;
+pointer-events: auto;
+cursor: pointer;
+  z-index: 20;
+
+  text-shadow:
+    0 0 12px #ffffff,
+    0 0 25px #00eaff,
+    0 0 45px #00eaff;
+}
+
+/* SHOW ICON ON HOVER */
+.projBox:hover .projGithub {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.25);
+}
+
+
+
+
+/* NAVBAR UPGRADE  */
+/* ================================
+   PREMIUM NAVBAR
+================================ */
+
+.nav-wrap {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  padding: 15px 0;
+  backdrop-filter: blur(15px);
+  background: rgba(10, 10, 20, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  animation: fadeDown 0.7s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+.brand-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: flex;
+  gap: 3px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 18px rgba(0, 255, 255, 0.6), 0 0 25px rgba(255, 0, 212, 0.4);
+}
+
+/* If you want different color for T */
+.brand-logo .pink {
+  background: linear-gradient(90deg, #ff00b8, #ff66ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* NAVIGATION LINKS */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  font-size: 1.15rem;
+  color: #cfcfcf;
+  padding-bottom: 6px;
+  transition: 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Underline Hover */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Active Link Glow */
+.nav-item.active {
+  color: #00eaff;
+  text-shadow: 0 0 12px #00eaff;
+}
+
+/* Neon dot for active link */
+.nav-item.active::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #00eaff;
+  border-radius: 50%;
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px #00eaff;
+}
+
+/* PREMIUM HIRE ME BUTTON */
+.hire-me-btn {
+  position: relative;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.4s ease;
+  box-shadow: 0 0 15px rgba(0, 238, 255, 0.4);
+}
+
+.hire-me-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Shine effect */
+.hire-me-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80px;
+  height: 100%;
+  width: 80px;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg);
+  transition: 0.6s ease;
+}
+
+.hire-me-btn:hover::after {
+  left: 120%;
+}
+
+.hire-me-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #00eaff, 0 0 45px #ff00d4;
+}
+
+
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #05060b;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.muted {
+  color: #b5b5b5;
+}
+
+.accent {
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.name-gradient {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =============================
+   NAVBAR
+============================= */
+.nav-wrap {
+  width: 100%;
+  background: rgba(10, 10, 20, 0.4);
+  backdrop-filter: blur(12px);
+  position: fixed;
+  top: 0;
+  z-index: 99;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-list li a {
+  color: #d7d7d7;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-list li a:hover {
+  color: #fff;
+}
+
+.hire-btn {
+  padding: 10px 22px;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =============================
+   HERO SECTION
+============================= */
+.hero {
+  min-height: 100vh;
+  padding-top: 120px;
+}
+
+.neon-ring {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  margin: auto;
+  padding: 15px;
+  position: relative;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.3), rgba(255, 0, 212, 0.15));
+  box-shadow: 0 0 40px #00eaff60, 0 0 80px #ff00d440;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.neon-ring::before,
+.neon-ring::after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(90deg, #00eaff, #ff00d4) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 6s linear infinite;
+}
+
+.neon-ring::after {
+  animation-duration: 10s;
+  opacity: 0.5;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.profile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.intro {
+  color: #00eaff;
+  font-size: 1.2rem;
+}
+
+.sub {
+  font-size: 1.5rem;
+  color: #cfcfcf;
+  margin-top: -10px;
+}
+
+.btn-primary-ghost {
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-outline-ghost {
+  border: 1px solid #555;
+  padding: 12px 22px;
+  border-radius: 8px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.btn-outline-ghost:hover {
+  border-color: #00eaff;
+  color: #00eaff;
+}
+
+.social-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.social-btn:hover {
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+}
+
+
+
+
+
+.scroll-mouse span {
+  width: 20px;
+  height: 50px;
+  background: #fff;
+  display: block;
+  margin: auto;
+  border-radius: 10px;
+  animation: scroll 1s infinite alternate;
+}
+
+@keyframes scroll {
+  from { transform: translateY(0); opacity: 0.4; }
+  to { transform: translateY(12px); opacity: 1; }
+}
+
+/* =============================
+   SKILLS SECTION
+============================= */
+.section-head h2 {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px #00eaff40;
+}
+
+.skill-card.featured {
+  border: 1px solid #00eaff80;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  margin-bottom: 15px;
+}
+
+/* =============================
+   PROJECTS SECTION
+============================= */
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px #ff00d450;
+}
+
+.project-card .proj-media {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.7);
+}
+
+.project-card.highlight .proj-media {
+  filter: brightness(0.85);
+}
+
+.project-card .proj-body {
+  padding: 22px;
+}
+
+.tags span {
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-right: 6px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+/* =============================
+   CONTACT SECTION
+============================= */
+.info-card {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 14px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.info-card.highlighted {
+  border: 1px solid #ff00d4;
+}
+
+.icon-square {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: #fff;
+}
+
+.submit-gradient {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #00eaff, #ff00d4);
+  color: #fff;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.social-square {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items
